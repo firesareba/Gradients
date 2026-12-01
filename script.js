@@ -91,17 +91,24 @@ function gradient() {
     var width = surface.width;
     for (let x = 0; x < height; x++){
         for (let y = 0; y < width ; y++){
-            var sum = 0;
             var pixel_color = [0, 0, 0];
+            var total_strength = 0;
 
             for (const source of sources){
                 var distance = getDistance(x, y, source);
-                var influence = Math.max(0, source.strength-distance);
-                for (let idx = 0; idx < 3; idx++){
-                    pixel_color[idx] += source.rgb[idx]*influence;
+                var strengthAt = Math.max(0, source.strength-distance);
+                total_strength += strengthAt;
+            }
+            
+            for (const source of sources){
+                var distance = getDistance(x, y, source);
+                var strength = Math.max(0, source.strength-distance);
+                var influence = strength/total_strength;
+                for (let i=0; i<3; i++){
+                    pixel_color[i] += influence*source.rgb[i];
                 }
             }
-                
+            
             setPixel(x, y, pixel_color)
         }
     }
