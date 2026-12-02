@@ -77,6 +77,7 @@ surface.addEventListener('click', (event) => {
         source_canvas = document.createElement('canvas');
         sources.push(new colorSource(event.offsetX, event.offsetY, strengthPicker.value, colorPicker.value, source_canvas));
         document.getElementById("gradient-container").appendChild(source_canvas);
+        updateLayers();
     })
 }
 );
