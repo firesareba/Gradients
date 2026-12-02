@@ -90,7 +90,7 @@ function updateLayers(){
             for (let y = 0; y < width ; y++){
                 var distance = getDistance(x, y, source);
                 var strength = Math.max(0, source.strength-distance);
-                var alpha = strength/source.strength * 255;
+                var alpha = strength/source.strength;
                 setPixel(x, y, alpha, source);
             }
         }
