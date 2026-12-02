@@ -123,15 +123,34 @@ function getDistance(x, y, source){
 
 function getRGB(hex) {
     var rgb = [
-        hex_to_dec[hex[1]]*16+hex_to_dec[hex[2]],
-        hex_to_dec[hex[3]]*16+hex_to_dec[hex[4]],
-        hex_to_dec[hex[5]]*16+hex_to_dec[hex[6]]
+        (hex_to_dec[hex[1]]*16+hex_to_dec[hex[2]])/255,
+        (hex_to_dec[hex[3]]*16+hex_to_dec[hex[4]])/255,
+        (hex_to_dec[hex[5]]*16+hex_to_dec[hex[6]])/255
     ];
     return rgb;
 }
 
+function getHSL(rgb){
+    var max = Math.max(...rgb);
+    var min = Math.min(...rgb);
+    var hsl = [0, 0, (max+min)/2];
+    hsl[1] = (max == min)? 0: (max-min)/(1-Math.abs(2*hsl[2]-1));
+
+    if (max == min){
+        hsl[0] = 0;
+    } else if (max == rgb[0]){
+        hsl[0] = (60*(((rgb[1]-rgb[2])/(max-min)) % 6)+360)%360;
+    } else if (max == rgb[1]){
+        hsl[0] = 60*(((rgb[2]-rgb[0])/(max-min))+2);
+    } else if (max == rgb[2]){
+        hsl[0] = 60*(((rgb[0]-rgb[1])/(max-min))+4)
+    }
+
+    return hsl;
+}
+
 function setPixel(x, y, pixel_color) {
-    ctx.fillStyle = `rgb(${pixel_color[0]}, ${pixel_color[1]}, ${pixel_color[2]})`;
+    ctx.fillStyle = `hsl(${pixel_color[0]}, ${pixel_color[1]}, ${pixel_color[2]})`;
     ctx.fillRect(x, y, 1, 1)
 }
 
