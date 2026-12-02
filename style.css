@@ -10,7 +10,5 @@ body{
 #gradient-container > canvas{
     width: 500;
     height: 500;
-    position: relative;
-    top: 100;
-    left: 100;
+    position: absolute;
 }

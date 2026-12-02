@@ -76,14 +76,23 @@ surface.addEventListener('click', (event) => {
         sourceModal = null;
         source_canvas = document.createElement('canvas');
         sources.push(new colorSource(event.offsetX, event.offsetY, strengthPicker.value, colorPicker.value, source_canvas));
+        document.getElementById("gradient-container").appendChild(source_canvas);
     })
 }
 );
 
 function updateLayers(){
+    var height = surface.height;
+    var width = surface.width;
     for (const source of sources){
-        
-        source.source_canvas
+        for (let x = 0; x < height; x++){
+            for (let y = 0; y < width ; y++){
+                var distance = getDistance(x, y, source);
+                var strength = Math.max(0, source.strength-distance);
+                var alpha = strength/source.strength * 255;
+                setPixel(x, y, alpha, source);
+            }
+        }
     }
 }
 
@@ -111,9 +120,8 @@ function getRGB(hex) {
     return rgb;
 }
 
-function setPixel(x, y, rgba) {
-    console.log(rgb);
-    ctx.fillStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${rgb[3]})`;
+function setPixel(x, y, alpha, source) {
+    ctx.fillStyle = `rgba(${source.rgb[0]}, ${source.rgb[1]}, ${source.rgb[2]}, ${alpha})`;
     ctx.fillRect(x, y, 1, 1)
 }
 
