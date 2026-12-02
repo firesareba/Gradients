@@ -3,7 +3,7 @@ class colorSource{
         this.x = x;
         this.y = y;
         this.strength = strength;
-        this.rgb = getRGB(hex);
+        this.hex = getHSL(hex);
     }
 }
 
@@ -130,7 +130,9 @@ function getRGB(hex) {
     return rgb;
 }
 
-function getHSL(rgb){
+function getHSL(hex){
+    var rgb = getRGB(hex);
+
     var max = Math.max(...rgb);
     var min = Math.min(...rgb);
     var hsl = [0, 0, (max+min)/2];
