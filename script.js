@@ -77,22 +77,20 @@ surface.addEventListener('click', (event) => {
         source_canvas = document.createElement('canvas');
         sources.push(new colorSource(event.offsetX, event.offsetY, strengthPicker.value, colorPicker.value, source_canvas));
         document.getElementById("gradient-container").appendChild(source_canvas);
-        updateLayers();
+        updateLayer(sources[sources.length-1]);
     })
 }
 );
 
-function updateLayers(){
+function updateLayer(source){
     var height = surface.height;
     var width = surface.width;
-    for (const source of sources){
-        for (let x = 0; x < height; x++){
-            for (let y = 0; y < width ; y++){
-                var distance = getDistance(x, y, source);
-                var strength = Math.max(0, source.strength-distance);
-                var alpha = strength/source.strength;
-                setPixel(x, y, alpha, source);
-            }
+    for (let x = 0; x < height; x++){
+        for (let y = 0; y < width ; y++){
+            var distance = getDistance(x, y, source);
+            var strength = Math.max(0, source.strength-distance);
+            var alpha = strength/source.strength;
+            setPixel(x, y, alpha, source);
         }
     }
 }
