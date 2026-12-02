@@ -1,9 +1,10 @@
 class colorSource{
-    constructor(x, y, strength, hex){
+    constructor(x, y, strength, hex, source_canvas){
         this.x = x;
         this.y = y;
         this.strength = strength;
         this.rgb = getRGB(hex);
+        this.source_canvas = source_canvas;
     }
 }
 
@@ -32,13 +33,6 @@ const dist_method_picker = document.getElementById("distance-type");
 
 let sources = [];
 let sourceModal;
-
-//make white
-for (let x = 0; x < surface.height; x++){
-    for (let y = 0; y < surface.width; y++){
-        setPixel(x, y, [255, 255, 255], 0);
-    }
-}
 
 //listeners
 dist_method_picker.addEventListener('change', (event) => {
@@ -78,39 +72,18 @@ surface.addEventListener('click', (event) => {
     sourceModal.style.borderRadius = `${sourceModal.clientHeight*0.25}px`;
 
     confirmationButton.addEventListener('click', (_) => {
-        sources.push(new colorSource(event.offsetX, event.offsetY, strengthPicker.value, colorPicker.value));
         document.body.removeChild(sourceModal);
         sourceModal = null;
-        gradient();
+        source_canvas = document.createElement('canvas');
+        sources.push(new colorSource(event.offsetX, event.offsetY, strengthPicker.value, colorPicker.value, source_canvas));
     })
 }
 );
 
-function gradient() {
-    var height = surface.height;
-    var width = surface.width;
-    for (let x = 0; x < height; x++){
-        for (let y = 0; y < width ; y++){
-            var pixel_color = [0, 0, 0];
-            var total_strength = 0;
-
-            for (const source of sources){
-                var distance = getDistance(x, y, source);
-                var strengthAt = Math.max(0, source.strength-distance);
-                total_strength += strengthAt;
-            }
-            
-            for (const source of sources){
-                var distance = getDistance(x, y, source);
-                var strength = Math.max(0, source.strength-distance);
-                var influence = strength/total_strength;
-                for (let i=0; i<3; i++){
-                    pixel_color[i] += influence*source.rgb[i];
-                }
-            }
-            
-            setPixel(x, y, pixel_color)
-        }
+function updateLayers(){
+    for (const source of sources){
+        
+        source.source_canvas
     }
 }
 
@@ -138,12 +111,9 @@ function getRGB(hex) {
     return rgb;
 }
 
-function setPixel(x, y, rgb) {
-    for (let i=0; i<3; i++){
-        rgb[i] = Math.min(255, rgb[i]);
-    }
+function setPixel(x, y, rgba) {
     console.log(rgb);
-    ctx.fillStyle = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+    ctx.fillStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${rgb[3]})`;
     ctx.fillRect(x, y, 1, 1)
 }
 
