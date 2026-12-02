@@ -7,8 +7,17 @@ body{
     width: 500px;
 }
 
-#gradient-container > canvas{
+#gradient-surface{
     width: 500;
     height: 500;
-    position: absolute;
+}
+
+.container{
+    display: flex;
+    align-items: stretch;
+    position: relative;
+}
+
+.left-panel{
+    flex-direction: column;
 }
