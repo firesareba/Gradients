@@ -60,7 +60,7 @@ surface.addEventListener('click', (event) => {
     var strengthPicker = document.createElement('input');
     strengthPicker.type = "range";
     strengthPicker.min = 1;
-    strengthPicker.max = 700;
+    strengthPicker.max = 10;
     sourceModal.appendChild(strengthPicker);
     
     var confirmationButton = document.createElement('button');
@@ -82,8 +82,8 @@ surface.addEventListener('click', (event) => {
 function updateGradient(){
     var height = surface.height;
     var width = surface.width;
-    for (let x = 0; x < height; x++){
-        for (let y = 0; y < width ; y++){
+    for (let x = 0; x < width; x++){
+        for (let y = 0; y < height ; y++){
             pixel_color = [0, 0, 0];
             var sum_weights = 0;
             for (const source of sources){
@@ -93,6 +93,8 @@ function updateGradient(){
                 }
                 var scaled_strength = (source.strength-distance)/source.strength;
                 sum_weights += scaled_strength;
+
+                if (scaled_strength < 0.2) console.log(x, y, source.x, source.y);
 
                 for (let i=0; i<3; i++){
                     pixel_color[i] += scaled_strength*source.rgb[i];
