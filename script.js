@@ -91,8 +91,7 @@ function updateGradient(){
                 if (source.strength-distance <= 0){
                     continue;
                 }
-                var strength = Math.max(0, source.strength-distance);
-                var scaled_strength = strength/source.strength;
+                var scaled_strength = (source.strength-distance)/source.strength;
                 sum_weights += scaled_strength;
 
                 for (let i=0; i<3; i++){
@@ -114,7 +113,7 @@ function getDistance(x, y, source){
     if (distance_method == "manhattan"){
         original_distance = Math.abs(x-source.x) + Math.abs(y-source.y);
     } else if (distance_method == "euclidean"){
-        original_distance = Math.hypot(x-source.x, y-source.y);
+        original_distance = Math.sqrt(x-source.x, y-source.y);
     } else if (distance_method == "chebyshev"){
         original_distance = Math.max(Math.abs(x-source.x), Math.abs(y-source.y));
     }
