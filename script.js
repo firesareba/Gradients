@@ -85,7 +85,7 @@ function updateGradient(){
     for (let x = 0; x < height; x++){
         for (let y = 0; y < width ; y++){
             pixel_color = [0, 0, 0.5];
-            var used_sources = 0;;
+            var used_sources = 0;
             for (const source of sources){
                 var distance = getDistance(x, y, source);
                 if (source.strength-distance <= 0){
