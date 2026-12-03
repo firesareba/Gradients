@@ -33,12 +33,6 @@ const dist_method_picker = document.getElementById("distance-type");
 let sources = [];
 let sourceModal;
 
-for (let i=0; i<surface.width; i++){
-    for (let j=0; j<surface.height; j++){
-        setPixel(i, j, [0, 1, 0.5]);
-    }
-}
-
 //listeners
 dist_method_picker.addEventListener('change', (event) => {
     updateGradient();
@@ -80,7 +74,6 @@ surface.addEventListener('click', (event) => {
         document.body.removeChild(sourceModal);
         sourceModal = null;
         sources.push(new colorSource(event.offsetX, event.offsetY, strengthPicker.value, colorPicker.value));
-        console.log(sources);
         updateGradient();
     })
 }
@@ -100,9 +93,10 @@ function updateGradient(){
                 }
                 used_sources++;
                 var strength = Math.max(0, source.strength-distance);
-                var alpha = strength/source.strength;
+
+                // pixel_color[0] += strength*source.hsl[0];
                 for (let i=0; i<3; i++){
-                    pixel_color[i] += alpha*source.hsl[i];
+                    pixel_color[i] += strength*source.hsl[i];
                 }
             }
             for (let i=0; i<3; i++){
@@ -160,7 +154,6 @@ function getHSL(hex){
 
 function setPixel(x, y, pixel_color) {
     ctx.fillStyle = `hsl(${pixel_color[0]}, ${pixel_color[1]*100}%, ${pixel_color[2]*100}%)`;
-    console.log(ctx.fillStyle);
     ctx.fillRect(x, y, 1, 1)
 }
 
