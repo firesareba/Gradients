@@ -84,23 +84,23 @@ function updateGradient(){
     var width = surface.width;
     for (let x = 0; x < height; x++){
         for (let y = 0; y < width ; y++){
-            pixel_color = [0, 0, 0.5];
-            var used_sources = 0;
+            pixel_color = [0, 0, 0];
+            var sum_weights = 0;
             for (const source of sources){
                 var distance = getDistance(x, y, source);
                 if (source.strength-distance <= 0){
                     continue;
                 }
-                used_sources++;
                 var strength = Math.max(0, source.strength-distance);
                 var scaled_strength = strength/source.strength;
+                sum_weights += scaled_strength;
 
-                for (let i=0; i<2; i++){
+                for (let i=0; i<3; i++){
                     pixel_color[i] += scaled_strength*source.hsl[i];
                 }
             }
-            for (let i=0; i<2; i++){
-                pixel_color[i] /= used_sources;
+            for (let i=0; i<3; i++){
+                pixel_color[i] /= sum_weights;
             }
             setPixel(x, y, pixel_color);
         }
