@@ -3,7 +3,7 @@ class colorSource{
         this.x = x;
         this.y = y;
         this.strength = strength;
-        this.hsl = getHSL(hex);
+        this.rgb = getRGB(hex);
     }
 }
 
@@ -95,7 +95,7 @@ function updateGradient(){
                 sum_weights += scaled_strength;
 
                 for (let i=0; i<3; i++){
-                    pixel_color[i] += scaled_strength*source.hsl[i];
+                    pixel_color[i] += scaled_strength*source.rgb[i];
                 }
             }
             for (let i=0; i<3; i++){
@@ -123,15 +123,18 @@ function getDistance(x, y, source){
 
 function getRGB(hex) {
     var rgb = [
-        (hex_to_dec[hex[1]]*16+hex_to_dec[hex[2]])/255,
-        (hex_to_dec[hex[3]]*16+hex_to_dec[hex[4]])/255,
-        (hex_to_dec[hex[5]]*16+hex_to_dec[hex[6]])/255
+        (hex_to_dec[hex[1]]*16+hex_to_dec[hex[2]]),
+        (hex_to_dec[hex[3]]*16+hex_to_dec[hex[4]]),
+        (hex_to_dec[hex[5]]*16+hex_to_dec[hex[6]])
     ];
     return rgb;
 }
 
 function getHSL(hex){
     var rgb = getRGB(hex);
+    for (let i=0; i<rgb.length; i++){
+        rgb[i] /= 255;
+    }
 
     var max = Math.max(...rgb);
     var min = Math.min(...rgb);
@@ -152,7 +155,7 @@ function getHSL(hex){
 }
 
 function setPixel(x, y, pixel_color) {
-    ctx.fillStyle = `hsl(${pixel_color[0]}, ${pixel_color[1]*100}%, ${pixel_color[2]*100}%)`;
+    ctx.fillStyle = `rgb(${pixel_color[0]}, ${pixel_color[1]}, ${pixel_color[2]})`;
     ctx.fillRect(x, y, 1, 1)
 }
 
