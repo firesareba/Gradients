@@ -87,12 +87,14 @@ function updateGradient(){
         for (let y = 0; y < height ; y++){
             var pixel_color = [0, 0, 0];
             var sum_weights = 0;
+            var influential_sources = 0;
 
             for (const source of sources){
                 var distance = getDistance(x, y, source);
                 if (source.strength-distance <= 0){
                     continue;
                 }
+                influential_sources += 1;
 
                 var scaled_strength = (source.strength-distance)/source.strength;
                 sum_weights += scaled_strength;
@@ -104,7 +106,9 @@ function updateGradient(){
 
             if (sum_weights>0){
                 for (let i=0; i<3; i++){
-                    pixel_color[i] /= sum_weights;
+                    if (influential_sources > 1){
+                        pixel_color[i] /= sum_weights;
+                    }
                 }
             }
             setPixel(x, y, pixel_color);
