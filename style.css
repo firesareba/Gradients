@@ -15,7 +15,7 @@ body{
 
 .container > *:not(div){
     align-self: center;
-    margin: 10px;
+    margin: 2vh;
 }
 
 .main-content{

@@ -106,9 +106,9 @@ function updateGradient(){
 
             if (sum_weights>0){
                 for (let i=0; i<3; i++){
-                    if (influential_sources > 1){
+                    // if (influential_sources > 1){
                         pixel_color[i] /= sum_weights;
-                    }
+                    // }
                 }
             }
             setPixel(x, y, pixel_color);
