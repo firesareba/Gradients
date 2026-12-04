@@ -7,7 +7,6 @@ body{
     display: flex;
     align-items: stretch;
     position: relative;
-    align-items: center;
 
     border-style: solid;
     border-width: 1px;
@@ -31,11 +30,13 @@ body{
 .settings{
     flex-direction: row;
     flex: 4;
+    align-items: center;
 }
 
 .bottom-panel{
     flex-direction: row;
     flex: 4;
+    align-items: center;
 }
 
 #gradient-surface{
