@@ -29,11 +29,13 @@ body{
 }
 
 .settings{
-    flex-direction: column;
+    flex-direction: row;
+    flex: 4;
 }
 
 .bottom-panel{
-    flex-direction: column;
+    flex-direction: row;
+    flex: 4;
 }
 
 #gradient-surface{
