@@ -90,7 +90,7 @@ function updateGradient(){
 
             for (const source of sources){
                 var distance = getDistance(x, y, source);
-                if (distance >= source.strength){
+                if (source.strength-distance <= 0){
                     continue;
                 }
 
