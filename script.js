@@ -86,30 +86,28 @@ function updateGradient(){
     for (let x = 0; x < width; x++){
         for (let y = 0; y < height ; y++){
             var pixel_color = [0, 0, 0];
-            // var sum_weights = 0;
+            var sum_weights = 0;
+
             for (const source of sources){
                 var distance = getDistance(x, y, source);
-            //     if (source.strength-distance <= 0){
-            //         continue;
-            //     }
-            //     var scaled_strength = (source.strength-distance)/source.strength;
-            //     sum_weights += scaled_strength;
-
-            //     for (let i=0; i<3; i++){
-            //         pixel_color[i] += scaled_strength*source.rgb[i];
-            //     }
-                
-                if (distance < source.strength){
-                    pixel_color = [255, 0, 0];
-                } else {
-                    pixel_color = [0, 0, 0];
+                if (distance >= source.strength){
+                    continue;
                 }
-                
-                // for (let i=0; i<3; i++){
-                //     pixel_color[i] /= sum_weights;
-                // }
-                setPixel(x, y, pixel_color);
+
+                var scaled_strength = (source.strength-distance)/source.strength;
+                sum_weights += scaled_strength;
+
+                for (let i=0; i<3; i++){
+                    pixel_color[i] += scaled_strength*source.rgb[i];
+                }
             }
+
+            if (sum_weights>0){
+                for (let i=0; i<3; i++){
+                    pixel_color[i] /= sum_weights;
+                }
+            }
+            setPixel(x, y, pixel_color);
         }
     }
 }
