@@ -85,7 +85,7 @@ function updateGradient(){
     var width = surface.width;
     for (let x = 0; x < width; x++){
         for (let y = 0; y < height ; y++){
-            // var pixel_color = [0, 0, 0];
+            var pixel_color = [0, 0, 0];
             // var sum_weights = 0;
             for (const source of sources){
                 var distance = getDistance(x, y, source);
@@ -98,16 +98,17 @@ function updateGradient(){
             //     for (let i=0; i<3; i++){
             //         pixel_color[i] += scaled_strength*source.rgb[i];
             //     }
-            // }
-            // for (let i=0; i<3; i++){
-            //     pixel_color[i] /= sum_weights;
-            // }
-            // setPixel(x, y, pixel_color);
+                
                 if (distance < source.strength){
-                    setPixel(x, y, [255, 0, 0]);
+                    pixel_color = [255, 0, 0];
                 } else {
-                    setPixel(x, y, [0, 0, 0]);
+                    pixel_color = [0, 0, 0];
                 }
+                
+                // for (let i=0; i<3; i++){
+                //     pixel_color[i] /= sum_weights;
+                // }
+                setPixel(x, y, pixel_color);
             }
         }
     }
