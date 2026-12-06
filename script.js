@@ -99,12 +99,15 @@ async function sourceFromModal(event){
     document.body.appendChild(sourceModal);
     sourceModal.style.borderRadius = `${sourceModal.clientHeight*0.25}px`;
 
-    confirmationButton.addEventListener('click', (_) => {
-        document.body.removeChild(sourceModal);
-        sourceModal = null;
-        sources.push(new colorSource(event.offsetX, event.offsetY, strengthPicker.value, colorPicker.value));
-        updateGradient();
-    })
+    await new Promise( (resolve) =>{
+        confirmationButton.addEventListener('click', (clickEvent) => {
+            document.body.removeChild(sourceModal);
+            sourceModal = null;
+            sources.push(new colorSource(event.offsetX, event.offsetY, strengthPicker.value, colorPicker.value));
+            updateGradient();
+            resolve(clickEvent);
+        }, {once: true})
+    });
 }
 
 function updateGradient(){
