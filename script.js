@@ -29,6 +29,7 @@ const hex_to_dec = {
 const surface = document.getElementById("gradient-surface");
 const ctx = surface.getContext("2d");
 const dist_method_picker = document.getElementById("distance-type");
+const sourcesEditor = document.getElementById("sources-editor")
 
 let bgColor = [0, 0, 0];
 let sources = [];
@@ -40,11 +41,38 @@ dist_method_picker.addEventListener('change', (event) => {
 }
 );
 
-surface.addEventListener('click', (event) => {
+surface.addEventListener('click', async (event) => {
     if (sourceModal){
         document.body.removeChild(sourceModal);
     }
 
+    await sourceFromModal(event);
+    updateEditor();
+}
+);
+
+function updateEditor(){
+    sourcesEditor.innerHTML = "";
+    for (const source of sources){
+        sourceEditor = document.createElement('li');
+
+        var colorPicker = document.createElement('input');
+        colorPicker.type = 'color';
+        colorPicker.value = hexFromRGB(source.rgb);
+        sourceEditor.appendChild(colorPicker);
+
+        var strengthPicker = document.createElement('input');
+        strengthPicker.type = "range";
+        strengthPicker.min = 100;
+        strengthPicker.max = 750;
+        strengthPicker.value = source.strength;
+        sourceEditor.appendChild(strengthPicker);
+
+        sourcesEditor.appendChild(sourceEditor);
+    }
+}
+
+async function sourceFromModal(event){
     sourceModal = document.createElement('div');
     sourceModal.style.position = 'absolute';
     sourceModal.style.left = `${event.clientX}px`;
@@ -76,10 +104,8 @@ surface.addEventListener('click', (event) => {
         sourceModal = null;
         sources.push(new colorSource(event.offsetX, event.offsetY, strengthPicker.value, colorPicker.value));
         updateGradient();
-        console.log(sources);
     })
 }
-);
 
 function updateGradient(){
     var height = surface.height;
@@ -161,6 +187,31 @@ function getHSL(hex){
     }
 
     return hsl;
+}
+
+function hexFromRGB(rgb){
+    var hex = "#";
+    for (let i=0; i<3; i++){
+        var currComponent = "";
+        if (rgb[i] < 16){
+            currComponent += "0";
+            if (rgb[i] < 10){
+                currComponent += rgb[i];
+            } else {
+                currComponent += String.fromCharCode(97+rgb[i]-10);
+            }
+        } else {
+            if (Math.floor(rgb[i]/16) < 10){
+                currComponent += Math.floor(rgb[i]/16);
+            } else {
+                currComponent += String.fromCharCode(97+Math.floor(rgb[i]/16)-10);
+            }
+            currComponent += 'f';
+        }
+        hex += currComponent;
+    }
+
+    return hex;
 }
 
 function setPixel(x, y, pixel_color) {

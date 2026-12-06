@@ -22,11 +22,15 @@
                     <option value="hsl"></option>
                 </select>
             
-                <button>Apply to Image</button>
             </div>
-            <div class="bottom-panel container">
+            <div class="externals container">
+                <button>Apply to Image</button>
                 <button onclick="exportGradient()">Export</button>
                 <p> To add a source for the gradient, click on the canvas, select a color, select a strength, and click ok. To change the method for calculating distance, use the dropdown</p>
+            </div>
+            <div class="source-editor container">
+                <ul id="sources-editor">
+                </ul>
             </div>
         </div>
     </div>
