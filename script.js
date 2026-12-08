@@ -132,7 +132,7 @@ function updateGradient(){
 
             for (const source of sources){
                 var distance = getDistance(x, y, source);
-                if (source.strength-distance <= 0){
+                if (source.strength-distance <= 0 || distance < 0){
                     continue;
                 }
                 influential_sources += 1;
@@ -165,9 +165,19 @@ function getDistance(x, y, source){
         original_distance = Math.hypot(x-source.x, y-source.y);
     } else if (distance_method == "chebyshev"){
         original_distance = Math.max(Math.abs(x-source.x), Math.abs(y-source.y));
-    } else if (distance_method == "qween"){
-        
     } else if (distance_method == "bishop"){
+        if ((x+y)%2 == (source.x+source.y)%2){//same color bishop
+            if (Math.abs(x-source.x) == Math.abs(y-source.y)){//1 line
+                original_distance = Math.abs(x-source.x);
+            } else {//should always be max 2 lines, and optimal
+                //The following is just math, not code yet
+            //    source.x + d2 = x+d1
+            //    source.y - d2 = y+d1
+            }
+        } else {
+            return -1;
+        }
+    } else if (distance_method == "queen"){
         
     } else if (distance_method == "pawn"){
         
