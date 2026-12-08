@@ -165,6 +165,14 @@ function getDistance(x, y, source){
         original_distance = Math.hypot(x-source.x, y-source.y);
     } else if (distance_method == "chebyshev"){
         original_distance = Math.max(Math.abs(x-source.x), Math.abs(y-source.y));
+    } else if (distance_method == "qween"){
+        
+    } else if (distance_method == "bishop"){
+        
+    } else if (distance_method == "pawn"){
+        
+    } else if (distance_method == "knight"){
+        
     }
 
     return original_distance;
