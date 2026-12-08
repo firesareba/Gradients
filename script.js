@@ -47,29 +47,40 @@ surface.addEventListener('click', async (event) => {
     }
 
     await sourceFromModal(event);
-    updateEditor();
+    addToEditor(sources.length-1);
 }
 );
 
-function updateEditor(){
-    sourcesEditor.innerHTML = "";
-    for (const source of sources){
-        sourceEditor = document.createElement('li');
+function addToEditor(source_idx){
+    source = sources[source_idx];
 
-        var colorPicker = document.createElement('input');
-        colorPicker.type = 'color';
-        colorPicker.value = hexFromRGB(source.rgb);
-        sourceEditor.appendChild(colorPicker);
+    sourceEditor = document.createElement('li');
+    sourceEditor.id = `source-editor-${source_idx}`;
 
-        var strengthPicker = document.createElement('input');
-        strengthPicker.type = "range";
-        strengthPicker.min = 100;
-        strengthPicker.max = 750;
-        strengthPicker.value = source.strength;
-        sourceEditor.appendChild(strengthPicker);
+    var colorPicker = document.createElement('input');
+    colorPicker.type = 'color';
+    colorPicker.value = hexFromRGB(source.rgb);
+    sourceEditor.appendChild(colorPicker);
 
-        sourcesEditor.appendChild(sourceEditor);
-    }
+    var strengthPicker = document.createElement('input');
+    strengthPicker.type = "range";
+    strengthPicker.min = 100;
+    strengthPicker.max = 750;
+    strengthPicker.value = source.strength;
+    sourceEditor.appendChild(strengthPicker);
+
+    sourceEditor.addEventListener('change', (event) => {
+        updateSource(source_idx);
+    });
+    
+    sourcesEditor.appendChild(sourceEditor);
+}
+
+function updateSource(source_idx){
+    console.log("hi");
+    sourceEditor = document.getElementById(`source-editor-${source_idx}`);
+    sources[source_idx].rgb = getRGB(sourceEditor.querySelector('input[type="color"]').value);
+    sources[source_idx].strength = sourceEditor.querySelector('input[type="range"]').value;
 }
 
 async function sourceFromModal(event){
