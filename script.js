@@ -69,15 +69,15 @@ function addToEditor(source_idx){
     strengthPicker.value = source.strength;
     sourceEditor.appendChild(strengthPicker);
 
-    sourceEditor.addEventListener('change', (event) => {
+    sourceEditor.addEventListener('input', (event) => {
         updateSource(source_idx);
+        updateGradient();
     });
     
     sourcesEditor.appendChild(sourceEditor);
 }
 
 function updateSource(source_idx){
-    console.log("hi");
     sourceEditor = document.getElementById(`source-editor-${source_idx}`);
     sources[source_idx].rgb = getRGB(sourceEditor.querySelector('input[type="color"]').value);
     sources[source_idx].strength = sourceEditor.querySelector('input[type="range"]').value;
