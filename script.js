@@ -4,6 +4,7 @@ class colorSource{
         this.y = y;
         this.strength = strength;
         this.rgb = getRGB(hex);
+        this.hsl = getHSL(hex);
     }
 }
 
@@ -29,6 +30,7 @@ const hex_to_dec = {
 const surface = document.getElementById("gradient-surface");
 const ctx = surface.getContext("2d");
 const dist_method_picker = document.getElementById("distance-type");
+const color_type = document.getElementById("color-scheme");
 const sourcesEditor = document.getElementById("sources-editor")
 
 let bgColor = [0, 0, 0];
@@ -36,7 +38,7 @@ let sources = [];
 let sourceModal;
 
 //listeners
-dist_method_picker.addEventListener('change', (event) => {
+dist_method_picker.addEventListener('input', (event) => {
     updateGradient();
 }
 );
@@ -50,6 +52,10 @@ surface.addEventListener('click', async (event) => {
     addToEditor(sources.length-1);
 }
 );
+
+color_type.addEventListener('change', (event) => {
+    updateGradient();
+});
 
 function addToEditor(source_idx){
     source = sources[source_idx];
@@ -141,7 +147,11 @@ function updateGradient(){
                 sum_weights += scaled_strength;
 
                 for (let i=0; i<3; i++){
-                    pixel_color[i] += scaled_strength*source.rgb[i];
+                    if (color_type.value == 'rgb'){
+                        pixel_color[i] += scaled_strength*source.rgb[i];
+                    } else if (color_type.value == 'hsl'){
+                        pixel_color[i] += scaled_strength*source.hsl[i];
+                    }
                 }
             }
 
@@ -161,8 +171,6 @@ function getDistance(x, y, source){
     
     if (distance_method == "euclidean"){
         original_distance = Math.hypot(x-source.x, y-source.y);
-    } else if (distance_method == "chebyshev"){
-        original_distance = Math.max(Math.abs(x-source.x), Math.abs(y-source.y));
     } else if (distance_method == "bishop"){
         if ((Math.abs(x-source.x)+Math.abs(y-source.y))%2 == 0){
             original_distance = Math.max(Math.abs(x-source.x), Math.abs(y-source.y));
@@ -172,12 +180,6 @@ function getDistance(x, y, source){
     } else if (distance_method == "rook"){
         original_distance = Math.abs(x-source.x) + Math.abs(y-source.y);
     } else if (distance_method == "queen"){
-        //bishop+rook
-        //optimal will be use bishop to get onto same column/row(if direct to cell already done), then use rook
-        //get onto closer one
-        //d bishop = min axis dist
-        //d rook = max axis - d bishop
-        //d total = drook + dbisohp = min + max - min = max
         original_distance = Math.max(Math.abs(x-source.x), Math.abs(y-source.y));
     } else if (distance_method == "pawn"){
         
@@ -206,7 +208,7 @@ function getHSL(hex){
     var max = Math.max(...rgb);
     var min = Math.min(...rgb);
     var hsl = [0, 0, (max+min)/2];
-    hsl[1] = (max == min)? 0: (max-min)/(1-Math.abs(2*hsl[2]-1));
+    hsl[1] = (max == min)? 0: (max-min)/(1-Math.abs(2*hsl[2]-1))*100;
 
     if (max == min){
         hsl[0] = 0;
@@ -247,7 +249,12 @@ function hexFromRGB(rgb){
 }
 
 function setPixel(x, y, pixel_color) {
-    ctx.fillStyle = `rgb(${pixel_color[0]}, ${pixel_color[1]}, ${pixel_color[2]})`;
+    if (color_type.value == 'rgb'){
+        ctx.fillStyle = `rgb(${pixel_color[0]}, ${pixel_color[1]}, ${pixel_color[2]})`;
+    } else if (color_type.value == 'hsl'){
+        ctx.fillStyle = `hsl(${pixel_color[0]}, ${pixel_color[1]}, ${pixel_color[2]})`;
+    }
+
     ctx.fillRect(x, y, 1, 1)
 }
 
