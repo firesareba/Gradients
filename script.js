@@ -132,7 +132,7 @@ function updateGradient(){
 
             for (const source of sources){
                 var distance = getDistance(x, y, source);
-                if (source.strength-distance <= 0 || distance < 0){
+                if (source.strength-distance <= 0 || distance == 0){
                     continue;
                 }
                 influential_sources += 1;
@@ -164,7 +164,7 @@ function getDistance(x, y, source){
     } else if (distance_method == "chebyshev"){
         original_distance = Math.max(Math.abs(x-source.x), Math.abs(y-source.y));
     } else if (distance_method == "bishop"){
-        if ((x+y)%2 == (source.x+source.y)%2){
+        if ((Math.abs(x-source.x)+Math.abs(y-source.y))%2 == 0){
             original_distance = Math.max(Math.abs(x-source.x), Math.abs(y-source.y));
         } else {
             return -1;
@@ -172,7 +172,10 @@ function getDistance(x, y, source){
     } else if (distance_method == "rook"){
         original_distance = Math.abs(x-source.x) + Math.abs(y-source.y);
     } else if (distance_method == "queen"){
-        
+        //bishop+rook
+        //optimal will be use bishop to get onto same column/row(if direct to cell already done), then use rook
+        //get onto closer one
+        //d bishop = min axis dist
     } else if (distance_method == "pawn"){
         
     } else if (distance_method == "knight"){
