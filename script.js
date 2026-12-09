@@ -207,8 +207,9 @@ function getHSL(hex){
 
     var max = Math.max(...rgb);
     var min = Math.min(...rgb);
-    var hsl = [0, 0, (max+min)/2];
+    var hsl = [0, 0, ((max+min)/2)];
     hsl[1] = (max == min)? 0: (max-min)/(1-Math.abs(2*hsl[2]-1))*100;
+    hsl[2] *= 100;
 
     if (max == min){
         hsl[0] = 0;
@@ -252,7 +253,7 @@ function setPixel(x, y, pixel_color) {
     if (color_type.value == 'rgb'){
         ctx.fillStyle = `rgb(${pixel_color[0]}, ${pixel_color[1]}, ${pixel_color[2]})`;
     } else if (color_type.value == 'hsl'){
-        ctx.fillStyle = `hsl(${pixel_color[0]}, ${pixel_color[1]}, ${pixel_color[2]})`;
+        ctx.fillStyle = `hsl(${pixel_color[0]}, ${pixel_color[1]}%, ${pixel_color[2]}%)`;
     }
 
     ctx.fillRect(x, y, 1, 1)
@@ -261,8 +262,8 @@ function setPixel(x, y, pixel_color) {
 function exportGradient(){//not working yet
     console.log("In");
     var download_link = document.createElement('a');
-    download_link.download = "random.png";
-    download_link.download = surface.toDataURL('image/png');
+    download_link.download = "Gradient.png";
+    download_link.href = surface.toDataURL('image/png');
     document.body.appendChild(download_link);
     console.log("added download link");
     download_link.click();
