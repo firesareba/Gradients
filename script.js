@@ -159,19 +159,13 @@ function getDistance(x, y, source){
     var original_distance;
     var distance_method = dist_method_picker.value;
     
-    if (distance_method == "manhattan"){
-        original_distance = Math.abs(x-source.x) + Math.abs(y-source.y);
-    } else if (distance_method == "euclidean"){
+    if (distance_method == "euclidean"){
         original_distance = Math.hypot(x-source.x, y-source.y);
-    } else if (distance_method == "chebyshev"){
-        original_distance = Math.max(Math.abs(x-source.x), Math.abs(y-source.y));
+    } else if (distance_method == "rook"){
+        original_distance = Math.abs(x-source.x) + Math.abs(y-source.y);
     } else if (distance_method == "bishop"){
-        if ((x+y)%2 == (source.x+source.y)%2){//same color bishop
-            if (Math.abs(x-source.x) == Math.abs(y-source.y)){//1 line
-                original_distance = Math.abs(x-source.x);
-            } else {//should always be max 2 lines, and optimal
-                original_distance = Math.max(Math.abs(x-source.x), Math.abs(y-source.y));
-            }
+        if ((x+y)%2 == (source.x+source.y)%2){
+            original_distance = Math.max(Math.abs(x-source.x), Math.abs(y-source.y));
         } else {
             return -1;
         }
