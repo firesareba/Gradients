@@ -170,7 +170,8 @@ function getDistance(x, y, source){
             if (Math.abs(x-source.x) == Math.abs(y-source.y)){//1 line
                 original_distance = Math.abs(x-source.x);
             } else {//should always be max 2 lines, and optimal
-source.y-y + source.x-source.x
+                let d1 = (Math.abs(greater dist) - Math.abs(smaller dist))/2;
+                let d2 = d1+smalerdist;
                 original_distance = d1+d2;
             }
         } else {
