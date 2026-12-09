@@ -161,14 +161,16 @@ function getDistance(x, y, source){
     
     if (distance_method == "euclidean"){
         original_distance = Math.hypot(x-source.x, y-source.y);
-    } else if (distance_method == "rook"){
-        original_distance = Math.abs(x-source.x) + Math.abs(y-source.y);
+    } else if (distance_method == "chebyshev"){
+        original_distance = Math.max(Math.abs(x-source.x), Math.abs(y-source.y));
     } else if (distance_method == "bishop"){
         if ((x+y)%2 == (source.x+source.y)%2){
             original_distance = Math.max(Math.abs(x-source.x), Math.abs(y-source.y));
         } else {
             return -1;
         }
+    } else if (distance_method == "rook"){
+        original_distance = Math.abs(x-source.x) + Math.abs(y-source.y);
     } else if (distance_method == "queen"){
         
     } else if (distance_method == "pawn"){
