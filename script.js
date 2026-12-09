@@ -176,6 +176,9 @@ function getDistance(x, y, source){
         //optimal will be use bishop to get onto same column/row(if direct to cell already done), then use rook
         //get onto closer one
         //d bishop = min axis dist
+        //d rook = max axis - d bishop
+        //d total = drook + dbisohp = min + max - min = max
+        original_distance = Math.min(Math.abs(x-source.x), Math.abs(y-source.y))+Math.max(Math.abs(x-source.x), Math.abs(y-source.y))- Math.min(Math.abs(x-source.x), Math.abs(y-source.y));
     } else if (distance_method == "pawn"){
         
     } else if (distance_method == "knight"){
