@@ -135,7 +135,6 @@ function updateGradient(){
             var pixel_color = [0, 0, 0];
             var sum_scaled = 0;
             var influential_sources = 0;
-            var total_weight = 0;
 
             for (const source of sources){
                 var distance = getDistance(x, y, source);
@@ -152,17 +151,12 @@ function updateGradient(){
                         pixel_color[i] += scaled_strength*source.rgb[i];
                     }
                 } else if (color_type.value == 'hsl'){
-                    if (total_weight == 0){
-                        pixel_color[0] = source.hsl[0];
-                    } else {
-                        pixel_color[0] = (source.hsl[0]*scaled_strength + pixel_color[0]*total_weight)/2; //need to consider when smaller dist to go like 10deg to 340deg
-                    }
-                    total_weight += scaled_strength
-
                     for (let i=1; i<3; i++){
-                        pixel_color[i] += scaled_strength*source.hsl[i];
+                        pixel_color[i] += scaled_strength*source.hsl[i];//should be as if adding vectors
                     }
                 }
+
+               
             }
 
             if (sum_scaled>0){
