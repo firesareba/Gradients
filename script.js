@@ -132,7 +132,7 @@ function updateGradient(){
     var width = surface.width;
     for (let x = 0; x < width; x++){
         for (let y = 0; y < height ; y++){
-            var pixel_color = [0, 0, 0];
+            var pixel_color = [0, 0, 0, 0, 0];
             var sum_scaled = 0;
             var influential_sources = 0;
 
@@ -152,16 +152,27 @@ function updateGradient(){
                     }
                 } else if (color_type.value == 'hsl'){
                     for (let i=1; i<3; i++){
-                        pixel_color[i] += scaled_strength*source.hsl[i];//should be as if adding vectors
+                        pixel_color[i] += scaled_strength*source.hsl[i];
                     }
+                    pixel_color[3] += scaled_strength*Math.cos(Math.PI/180*source.hsl[0]);
+                    pixel_color[4] += scaled_strength*Math.sin(Math.PI/180*source.hsl[0]);
                 }
 
                
             }
 
             if (sum_scaled>0){
-                for (let i=(color_type.value=='rgb')?0:1; i<3; i++){
+                for (let i=0; i<3; i++){
                     pixel_color[i] /= sum_scaled;
+                }
+
+                if (color_type.value == 'hsl'){
+                    pixel_color[0] = Math.atan2(pixel_color[4], pixel_color[3]);
+                    if (pixel_color[0] < 0){
+                        pixel_color[0] += 2*Math.PI
+                    }
+
+                    pixel_color[0] *= 180/Math.PI;
                 }
             }
             setPixel(x, y, pixel_color);
