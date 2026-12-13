@@ -75,7 +75,16 @@ function addToEditor(source_idx){
     strengthPicker.value = source.strength;
     sourceEditor.appendChild(strengthPicker);
 
+    var deleteSource = document.createElement('button');
+    sourceEditor.appendChild(deleteSource);
+
     sourceEditor.addEventListener('input', (event) => {
+        updateSource(source_idx);
+        updateGradient();
+    });
+
+    deleteSource.addEventListener('click', (_) => {
+        sources.splice(source_idx, 1);
         updateSource(source_idx);
         updateGradient();
     });
