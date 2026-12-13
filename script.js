@@ -85,7 +85,7 @@ function addToEditor(source_idx){
 
     deleteSource.addEventListener('click', (_) => {
         sources.splice(source_idx, 1);
-        updateSource(source_idx);
+        sourcesEditor.removeChild(document.getElementById(`source-editor-${source_idx}`));
         updateGradient();
     });
     
