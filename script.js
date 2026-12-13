@@ -62,33 +62,37 @@ function addToEditor(source_idx){
 
     sourceEditor = document.createElement('li');
     sourceEditor.id = `source-editor-${source_idx}`;
-
+    sourceEditor.style.display = "flex";
+    sourceEditor.style.padding = "0.5%";
+    
     var colorPicker = document.createElement('input');
     colorPicker.type = 'color';
     colorPicker.value = hexFromRGB(source.rgb);
     sourceEditor.appendChild(colorPicker);
-
+    
     var strengthPicker = document.createElement('input');
     strengthPicker.type = "range";
     strengthPicker.min = 100;
     strengthPicker.max = 750;
     strengthPicker.value = source.strength;
     sourceEditor.appendChild(strengthPicker);
-
+    
     var deleteSource = document.createElement('button');
+    deleteSource.innerHTML = "X";
     sourceEditor.appendChild(deleteSource);
-
+    
     sourceEditor.addEventListener('input', (event) => {
         updateSource(source_idx);
         updateGradient();
     });
-
+    
     deleteSource.addEventListener('click', (_) => {
         sources.splice(source_idx, 1);
         sourcesEditor.removeChild(document.getElementById(`source-editor-${source_idx}`));
         updateGradient();
     });
     
+    sourceEditor.style.borderRadius = `${sourceEditor.clientHeight*0.25}px`;
     sourcesEditor.appendChild(sourceEditor);
 }
 
