@@ -8,9 +8,9 @@ body{
     position: relative;
     align-self: stretch;
     justify-content: space-between;
-    border-style: solid;
+    /* border-style: solid;
     border-width: 1px;
-    border-color: antiquewhite;
+    border-color: antiquewhite; */
 }
 
 .container > *:not(div){
@@ -35,6 +35,10 @@ body{
 .bottom-panel{
     flex-direction: row;
     flex: 4;
+}
+
+.image{
+    flex-direction: column;
 }
 
 #sources-editor{
