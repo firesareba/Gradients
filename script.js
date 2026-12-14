@@ -31,7 +31,8 @@ const surface = document.getElementById("gradient-surface");
 const ctx = surface.getContext("2d");
 const dist_method_picker = document.getElementById("distance-type");
 const color_type = document.getElementById("color-scheme");
-const sourcesEditor = document.getElementById("sources-editor")
+const sources_editor = document.getElementById("sources-editor")
+const image_upload = document.getElementById("img-upload");
 
 let bgColor = [0, 0, 0];
 let sources = [];
@@ -55,6 +56,19 @@ surface.addEventListener('click', async (event) => {
 
 color_type.addEventListener('change', (event) => {
     updateGradient();
+});
+
+image_upload.addEventListener('input', (event) => {
+    let file = image_upload.files[0];
+    let url = URL.createObjectURL(file);
+    let img = new Image();
+
+    img.onload = () => {
+        ctx.drawImage(img, 0, 0, img.width, img.width, 0, 0, surface.width, surface.height);
+    }
+
+    img.src = url;
+    console.log("drawn");
 });
 
 function addToEditor(source_idx){
@@ -88,12 +102,12 @@ function addToEditor(source_idx){
     
     deleteSource.addEventListener('click', (_) => {
         sources.splice(source_idx, 1);
-        sourcesEditor.removeChild(document.getElementById(`source-editor-${source_idx}`));
+        sources_editor.removeChild(document.getElementById(`source-editor-${source_idx}`));
         updateGradient();
     });
     
     sourceEditor.style.borderRadius = `${sourceEditor.clientHeight*0.25}px`;
-    sourcesEditor.appendChild(sourceEditor);
+    sources_editor.appendChild(sourceEditor);
 }
 
 function updateSource(source_idx){
