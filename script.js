@@ -188,21 +188,23 @@ function updateGradient(){
                
             }
 
-            if (sum_scaled>0){
-                for (let i=0; i<3; i++){
-                    pixel_color[i] /= sum_scaled;
-                }
-
-                if (color_type.value == 'hsl'){
-                    pixel_color[0] = Math.atan2(pixel_color[4], pixel_color[3]);
-                    if (pixel_color[0] < 0){
-                        pixel_color[0] += 2*Math.PI
+            if (influential_sources > 0){
+                if (sum_scaled>0){
+                    for (let i=0; i<3; i++){
+                        pixel_color[i] /= sum_scaled;
                     }
 
-                    pixel_color[0] *= 180/Math.PI;
+                    if (color_type.value == 'hsl'){
+                        pixel_color[0] = Math.atan2(pixel_color[4], pixel_color[3]);
+                        if (pixel_color[0] < 0){
+                            pixel_color[0] += 2*Math.PI
+                        }
+
+                        pixel_color[0] *= 180/Math.PI;
+                    }
                 }
+                setPixel(x, y, pixel_color);
             }
-            setPixel(x, y, pixel_color);
         }
     }
 }
