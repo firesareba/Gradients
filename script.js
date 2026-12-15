@@ -65,13 +65,7 @@ image_upload.addEventListener('input', (event) => {
 
     img.onload = () => {
         ctx.drawImage(img, 0, 0, img.width, img.width, 0, 0, surface.width, surface.height);
-        const data = ctx.getImageData(0, 0, surface.width, surface.height).data;
-        for (let i=0; i<data.length; i+=4){
-            var greyVal = (data[i]+data[i+1]+data[i+2])/3;
-            var pixelY = Math.floor((i/4)/surface.width);
-            var pixelX = (i/4) % surface.width;
-            setPixel(pixelX, pixelY, [greyVal, greyVal, greyVal]);
-        }
+        updateGradient(true);
     }
 
     img.src = url;
@@ -161,12 +155,25 @@ async function sourceFromModal(event){
     });
 }
 
-function updateGradient(){
+function updateGradient(with_image=false){
+    if (with_image){
+        let data = ctx.getImageData(0, 0, surface.width, surface.height).data;
+        console.log("got data");
+        console.log(data);
+    }
+    
     var height = surface.height;
     var width = surface.width;
     for (let x = 0; x < width; x++){
         for (let y = 0; y < height ; y++){
             var pixel_color = [0, 0, 0, 0, 0];
+
+            if (with_image){
+                var start = y*surface.width+x;
+                var grey_val = (data[start]+data[start+1]+data[start+2])/3;
+                pixel_color = [grey_val, grey_val, grey_val, 0, 0];
+            }
+
             var sum_scaled = 0;
             var influential_sources = 0;
 
