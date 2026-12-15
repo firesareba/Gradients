@@ -167,15 +167,6 @@ function updateGradient(with_image=false){
         for (let y = 0; y < height ; y++){
             var pixel_color = [0, 0, 0, 0, 0];
 
-            if (with_image){
-                var start = (y*surface.width+x)*4;
-                var grey_val = (data[start]+data[start+1]+data[start+2])/3;
-                pixel_color = [grey_val, grey_val, grey_val, 0, 0];
-                influential_sources += 1;
-                // setPixel(x, y, pixel_color);
-                // continue;
-            }
-
             var sum_scaled = 0;
             var influential_sources = 0;
 
@@ -218,6 +209,14 @@ function updateGradient(with_image=false){
 
                         pixel_color[0] *= 180/Math.PI;
                     }
+                }
+                if (with_image){
+                    var start = (y*surface.width+x)*4;
+                    var grey_val = (data[start]+data[start+1]+data[start+2])/3;
+                    pixel_color = [pixel_color[0]+grey_val/2, pixel_color[1]+grey_val/2, pixel_color[2]+grey_val/2];
+                    influential_sources += 1;
+                    // setPixel(x, y, pixel_color);
+                    // continue;
                 }
                 setPixel(x, y, pixel_color);
             }
