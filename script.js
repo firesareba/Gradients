@@ -65,6 +65,13 @@ image_upload.addEventListener('input', (event) => {
 
     img.onload = () => {
         ctx.drawImage(img, 0, 0, img.width, img.width, 0, 0, surface.width, surface.height);
+        const data = ctx.getImageData(0, 0, surface.width, surface.height).data;
+        for (let i=0; i<data.length; i+=4){
+            var greyVal = (data[i]+data[i+1]+data[i+2])/3;
+            var pixelY = Math.floor((i/4)/surface.width);
+            var pixelX = (i/4) % surface.width;
+            setPixel(pixelX, pixelY, [greyVal, greyVal, greyVal]);
+        }
     }
 
     img.src = url;
