@@ -215,8 +215,6 @@ function updateGradient(with_image=false){
                     var grey_val = (data[start]+data[start+1]+data[start+2])/3;
                     pixel_color = [pixel_color[0]+grey_val/2, pixel_color[1]+grey_val/2, pixel_color[2]+grey_val/2];
                     influential_sources += 1;
-                    // setPixel(x, y, pixel_color);
-                    // continue;
                 }
                 setPixel(x, y, pixel_color);
             }
