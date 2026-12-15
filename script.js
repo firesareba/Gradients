@@ -171,6 +171,7 @@ function updateGradient(with_image=false){
                 var start = (y*surface.width+x)*4;
                 var grey_val = (data[start]+data[start+1]+data[start+2])/3;
                 pixel_color = [grey_val, grey_val, grey_val, 0, 0];
+                influential_sources += 1;
                 // setPixel(x, y, pixel_color);
                 // continue;
             }
