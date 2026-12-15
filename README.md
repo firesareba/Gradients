@@ -19,3 +19,6 @@ You use at most 2 diagonal moves to get to the target square. It needs to be the
 The best method for a queen is to cover the smaller axis using a bishop (since uses 1/2 the distance, but you don't want to overshoot) and then use a rook for the remaining axis. The math simplifies to min(x-x1, y-y1) (chebyshev distance).
 ## Future additions
 I'm planning to add many features(which you might have seen in the comments 😜). I want to add a Knight method, obviously, but also a pawn method. I will have to figure out how the pawn promotes, like where we define it as the end of the board and also which direction it travels in. Pawns can promote to any piece, but optimal is always either a Knight or a Queen. I also want to make it applicable to an image, so you could theme your Pfp or smth. Maybe add bishop type texture to all methods?
+
+## Images
+Add the functionality of allowing users to apply a gradient to an image before exporting it. This could be useful if your trying to style your Pfp or smth. Actually now that i think about it the code's kinda broken because you have to create gradient before you upload image or it doesn't work, but nobody really reads the readme anyway right?
