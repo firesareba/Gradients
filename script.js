@@ -156,10 +156,9 @@ async function sourceFromModal(event){
 }
 
 function updateGradient(with_image=false){
+    let data;
     if (with_image){
-        let data = ctx.getImageData(0, 0, surface.width, surface.height).data;
-        console.log("got data");
-        console.log(data);
+        data = ctx.getImageData(0, 0, surface.width, surface.height).data;
     }
     
     var height = surface.height;
