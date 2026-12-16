@@ -14,15 +14,21 @@
         </div>
         <div class="interface">
             <div class="global-editor">
+                <div class="color-type">
+                    <input type="radio" name="color-type" value="rgb">
+                    <input type="radio" name="color-type" value="hsl">
+                </div>
                 <!-- Want rgb and hsl as radio, but styled as buttons -->
                 <div class="smoothness">
-                    <!-- smoothness factor -->
+                    <label>Smooth</label>
+                    <input class="smooth-factor" type="range">
                 </div>
             </div>
             <div class="sources-editor">
                 <!-- Here to show format, but will be added dynamically -->
                 <div class="sample-source">
-
+                    <input class="color-editor" type="color">
+                    <input class="strength" type="range">
                     <select class="distance-type">
                         <option value="euclidean">Euclidean</option>
                         <option value="queen">Queen</option>
@@ -38,44 +44,14 @@
             <div class="externals">
                 
             </div>
+            <div class="instructions">
+                <p>To add a source for the gradient, click on the canvas, select a color, select a strength, and click ok. To change the method for calculating distance, use the dropdown</p>
+            </div>
         </div>
     </div>
     <footer>
-
+        Info page link
     </footer>
-
-    <div class="main-content container">
-        <div class="left-panel container">
-            <div class="settings container">
-                <select id="distance-type">
-                    <option value="euclidean">Euclidean</option>
-                    <option value="bishop">Bishop</option>
-                    <option value="rook">Rook</option>
-                    <option value="queen">Queen</option>
-                    <option value="pawn">Pawn</option>
-                    <option value="knight">Knight</option>
-                </select>
-    
-                <select id="color-scheme">
-                    <option value="rgb">RGB</option>
-                    <option value="hsl">HSL</option>
-                </select>
-            
-            </div>
-            <div class="source-editor container">
-                <ul id="sources-editor">
-                </ul>
-            </div>
-            <div class="externals container">
-                <div class="image container">
-                    <label>Apply to Image</label>
-                    <input id="img-upload" type="file" accept="image/*"></input>
-                </div>
-                <button onclick="exportGradient()">Export</button>
-                <p> To add a source for the gradient, click on the canvas, select a color, select a strength, and click ok. To change the method for calculating distance, use the dropdown</p>
-            </div>
-        </div>
-    </div>
     
     <script src="script.js"></script>
 </body>
