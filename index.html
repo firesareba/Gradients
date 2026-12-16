@@ -9,16 +9,30 @@
 <body>
     <div class="main">
         <div class="gradient">
-
+            <!-- should stretch fit with margins -->
+            <canvas id="gradient-surface"></canvas>
         </div>
         <div class="interface">
             <div class="global-editor">
-                
+                <!-- Want rgb and hsl as radio, but styled as buttons -->
+                <div class="smoothness">
+                    <!-- smoothness factor -->
+                </div>
             </div>
             <div class="sources-editor">
                 <!-- Here to show format, but will be added dynamically -->
                 <div class="sample-source">
-                    
+
+                    <select class="distance-type">
+                        <option value="euclidean">Euclidean</option>
+                        <option value="queen">Queen</option>
+                        <option value="rook">Rook</option>
+                        <option value="bishop">Bishop</option>
+                        <option value="knight">Knight</option>
+                        <option value="pawn">Pawn</option>
+                        <option value="king">King</option>
+                        <!-- Would king be same as queen? -->
+                    </select>
                 </div>
             </div>
             <div class="externals">
@@ -31,7 +45,6 @@
     </footer>
 
     <div class="main-content container">
-        <canvas id="gradient-surface" width="500" height="500"></canvas>
         <div class="left-panel container">
             <div class="settings container">
                 <select id="distance-type">
