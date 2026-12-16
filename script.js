@@ -1,10 +1,11 @@
 class colorSource{
-    constructor(x, y, strength, hex){
+    constructor(x, y, strength, hex, dist_method){
         this.x = x;
         this.y = y;
         this.strength = strength;
         this.rgb = getRGB(hex);
         this.hsl = getHSL(hex);
+        this.dist_method = dist_method;
     }
 }
 
