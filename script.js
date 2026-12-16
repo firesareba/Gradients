@@ -95,19 +95,13 @@ const hex_to_dec = {
 const surface = document.getElementById("gradient-surface");
 const ctx = surface.getContext("2d");
 const dist_method_picker = document.getElementById("distance-type");
-const color_type = document.getElementById("color-scheme");
+const color_type = document.getElementsByClassName("color-scheme")[0];
 const sources_editor = document.getElementById("sources-editor")
 const image_upload = document.getElementById("img-upload");
 
 let bgColor = [0, 0, 0];
 let sources = [];
 let sourceModal;
-
-//listeners
-dist_method_picker.addEventListener('input', (event) => {
-    updateGradient();
-}
-);
 
 surface.addEventListener('click', async (event) => {
     if (sourceModal){
@@ -118,10 +112,6 @@ surface.addEventListener('click', async (event) => {
     sources[length-1].addToEditor();
 }
 );
-
-color_type.addEventListener('change', (event) => {
-    updateGradient();
-});
 
 image_upload.addEventListener('input', (event) => {
     let file = image_upload.files[0];
