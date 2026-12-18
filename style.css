@@ -42,16 +42,21 @@ footer{
 }
 
 .interface{
-    flex: 21;
+    flex: 1;
     flex-direction: column;
 }
 
 .global-editor{
     flex: 1;
+    flex-direction: column;
 }
 
 .sources-editor{
-    flex: 2;
+    flex: 5;
+}
+
+.externals{
+    flex: 1;
 }
 
 #img-upload{/*NEED TO GET BACK TO THIS*/
