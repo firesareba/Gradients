@@ -18,9 +18,12 @@ body{
     margin: 2vh;
 }
 
-.root{
+.root{/*Look at cleaning this later*/
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+
     flex-direction: column;
-    align-self: stretch;
     border-style: solid;
     border-width: 1px;
     border-color: crimson;
@@ -31,7 +34,24 @@ body{
 }
 
 footer{
-    height: 10vh;
+    height: 4vh;
+}
+
+.gradient{
+    width: 96vh;
+}
+
+.interface{
+    flex: 21;
+    flex-direction: column;
+}
+
+.global-editor{
+    flex: 1;
+}
+
+.sources-editor{
+    flex: 2;
 }
 
 #img-upload{/*NEED TO GET BACK TO THIS*/
@@ -52,8 +72,9 @@ footer{
 #gradient-surface{
     margin-top: 1vh;
     margin-bottom: 1vh;
-    margin-left: 1vw;
-    margin-right: 1vw;
+    margin-left: 1vh;
+    margin-right: 1vh;
+
     border-style: solid;
     border-width: 1px;
     border-color: white;
