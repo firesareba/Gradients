@@ -7,51 +7,54 @@
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <div class="main">
-        <div class="gradient">
-            <!-- should stretch fit with margins -->
-            <canvas id="gradient-surface"></canvas>
+    <div class="root container">
+
+        <div class="main container">
+            <div class="gradient container">
+                <canvas id="gradient-surface"></canvas>
+            </div>
+            <div class="interface container">
+                <div class="global-editor container">
+                    <div class="color-type container">
+                        <input type="radio" name="color-type" value="rgb">
+                        <input type="radio" name="color-type" value="hsl">
+                    </div>
+                    <!-- Want rgb and hsl as radio, but styled as buttons -->
+                    <div class="smoothness container">
+                        <label>Smooth</label>
+                        <input class="smooth-factor" type="range">
+                    </div>
+                </div>
+                <div class="sources-editor container">
+                    <!-- Here to show format, but will be added dynamically -->
+                    <li class="sample-source container">
+                        <input class="color-editor" type="color">
+                        <input class="strength" type="range">
+                        <select class="distance-type">
+                            <option value="euclidean">Euclidean</option>
+                            <option value="queen">Queen</option>
+                            <option value="rook">Rook</option>
+                            <option value="bishop">Bishop</option>
+                            <option value="knight">Knight</option>
+                            <option value="pawn">Pawn</option>
+                            <option value="king">King</option>
+                            <!-- Would king be same as queen? -->
+                        </select>
+                    </li>
+                </div>
+                <div class="externals container">
+                    <button>apply to img</button>
+                    <button>export</button>
+                </div>
+                <div class="instructions container">
+                    <p>To add a source for the gradient, click on the canvas, select a color, select a strength, and click ok. To change the method for calculating distance, use the dropdown</p>
+                </div>
+            </div>
         </div>
-        <div class="interface">
-            <div class="global-editor">
-                <div class="color-type">
-                    <input type="radio" name="color-type" value="rgb">
-                    <input type="radio" name="color-type" value="hsl">
-                </div>
-                <!-- Want rgb and hsl as radio, but styled as buttons -->
-                <div class="smoothness">
-                    <label>Smooth</label>
-                    <input class="smooth-factor" type="range">
-                </div>
-            </div>
-            <div class="sources-editor">
-                <!-- Here to show format, but will be added dynamically -->
-                <div class="sample-source">
-                    <input class="color-editor" type="color">
-                    <input class="strength" type="range">
-                    <select class="distance-type">
-                        <option value="euclidean">Euclidean</option>
-                        <option value="queen">Queen</option>
-                        <option value="rook">Rook</option>
-                        <option value="bishop">Bishop</option>
-                        <option value="knight">Knight</option>
-                        <option value="pawn">Pawn</option>
-                        <option value="king">King</option>
-                        <!-- Would king be same as queen? -->
-                    </select>
-                </div>
-            </div>
-            <div class="externals">
-                
-            </div>
-            <div class="instructions">
-                <p>To add a source for the gradient, click on the canvas, select a color, select a strength, and click ok. To change the method for calculating distance, use the dropdown</p>
-            </div>
-        </div>
+        <footer>
+            Info page link
+        </footer>
     </div>
-    <footer>
-        Info page link
-    </footer>
     
     <script src="script.js"></script>
 </body>
