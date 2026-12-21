@@ -117,6 +117,7 @@ function addToEditor(source_idx){
     
     deleteSource.addEventListener('click', (_) => {
         sources.splice(source_idx, 1);
+        console.log(sources);
         sources_editor.removeChild(document.getElementById(`source-editor-${source_idx}`));
         updateGradient();
     });
@@ -130,7 +131,9 @@ function getColorType(){
 }
 
 function updateSource(source_idx){
+    console.log(getEventListeners($0));
     sourceEditor = document.getElementById(`source-editor-${source_idx}`);
+    console.log(source_idx);
     sources[source_idx].rgb = getRGB(sourceEditor.querySelector('input[type="color"]').value);
     sources[source_idx].strength = sourceEditor.querySelector('input[type="range"]').value;
 }
