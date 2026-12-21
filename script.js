@@ -7,69 +7,6 @@ class colorSource{
         this.hsl = getHSL(hex);
         this.dist_method = dist_method;
     }
-
-    addToEditor(source_idx){
-        source = sources[source_idx];
-
-        var sourceEditor = document.createElement('li');
-        sourceEditor.id = `source-editor-${source_idx}`;
-        sourceEditor.style.display = "flex";
-        sourceEditor.style.padding = "0.5%";
-        
-        var colorPicker = document.createElement('input');
-        colorPicker.type = 'color';
-        colorPicker.value = hexFromRGB(source.rgb);
-        sourceEditor.appendChild(colorPicker);
-        
-        var strengthPicker = document.createElement('input');
-        strengthPicker.type = "range";
-        strengthPicker.min = 100;
-        strengthPicker.max = 750;
-        strengthPicker.value = source.strength;
-        sourceEditor.appendChild(strengthPicker);
-
-        var distancePicker = document.createElement('select');
-        var queenType = document.createElement('option');
-        queenType.value = 'queen';
-        queenType.innerHTML = 'Queen';
-        distancePicker.appendChild(queenType);
-        var rookType = document.createElement('option');
-        rookType.value = 'rook';
-        rookType.innerHTML = 'Rook';
-        distancePicker.appendChild(rookType);
-        var knightType = document.createElement('option');
-        knightType.value = 'knight';
-        knightType.innerHTML = 'Knight';
-        distancePicker.appendChild(knightType);
-        var bishopType = document.createElement('option');
-        bishopType.value = 'bishop';
-        bishopType.innerHTML = 'Bishop';
-        distancePicker.appendChild(bishopType);
-        var euclideanType = document.createElement('option');
-        euclideanType.value = 'euclidean';
-        euclideanType.innerHTML = 'Euclidean';
-        distancePicker.appendChild(euclideanType);
-
-        sourceEditor.appendChild(distancePicker);
-        
-        var deleteSource = document.createElement('button');
-        deleteSource.innerHTML = "X";
-        sourceEditor.appendChild(deleteSource);
-        
-        sourceEditor.addEventListener('input', (event) => {
-            updateSource(source_idx);
-            updateGradient();
-        });
-        
-        deleteSource.addEventListener('click', (_) => {
-            sources.splice(source_idx, 1);
-            sources_editor.removeChild(document.getElementById(`source-editor-${source_idx}`));
-            updateGradient();
-        });
-        
-        sourceEditor.style.borderRadius = `${sourceEditor.clientHeight*0.25}px`;
-        sources_editor.appendChild(sourceEditor);
-    }
 }
 
 const hex_to_dec = {
@@ -94,7 +31,7 @@ const hex_to_dec = {
 const surface = document.getElementById("gradient-surface");
 const ctx = surface.getContext("2d");
 const dist_method_picker = document.getElementById("distance-type");
-const sources_editor = document.getElementById("sources-editor")
+const sources_editor = document.getElementsByClassName("sources-editor")[0];
 const image_upload = document.getElementById("img-upload");
 
 let bgColor = [0, 0, 0];
@@ -107,7 +44,7 @@ surface.addEventListener('click', async (event) => {
     }
 
     await sourceFromModal(event);
-    sources[length-1].addToEditor();
+    addToEditor(sources.length -1);
 }
 );
 
@@ -124,6 +61,69 @@ surface.addEventListener('click', async (event) => {
 //     img.src = url;
 //     console.log("drawn");
 // });
+
+function addToEditor(source_idx){
+    var source = sources[source_idx];
+
+    var sourceEditor = document.createElement('li');
+    sourceEditor.id = `source-editor-${source_idx}`;
+    sourceEditor.style.display = "flex";
+    sourceEditor.style.padding = "0.5%";
+    
+    var colorPicker = document.createElement('input');
+    colorPicker.type = 'color';
+    colorPicker.value = hexFromRGB(source.rgb);
+    sourceEditor.appendChild(colorPicker);
+    
+    var strengthPicker = document.createElement('input');
+    strengthPicker.type = "range";
+    strengthPicker.min = 100;
+    strengthPicker.max = 750;
+    strengthPicker.value = source.strength;
+    sourceEditor.appendChild(strengthPicker);
+
+    var distancePicker = document.createElement('select');
+    var queenType = document.createElement('option');
+    queenType.value = 'queen';
+    queenType.innerHTML = 'Queen';
+    distancePicker.appendChild(queenType);
+    var rookType = document.createElement('option');
+    rookType.value = 'rook';
+    rookType.innerHTML = 'Rook';
+    distancePicker.appendChild(rookType);
+    var knightType = document.createElement('option');
+    knightType.value = 'knight';
+    knightType.innerHTML = 'Knight';
+    distancePicker.appendChild(knightType);
+    var bishopType = document.createElement('option');
+    bishopType.value = 'bishop';
+    bishopType.innerHTML = 'Bishop';
+    distancePicker.appendChild(bishopType);
+    var euclideanType = document.createElement('option');
+    euclideanType.value = 'euclidean';
+    euclideanType.innerHTML = 'Euclidean';
+    distancePicker.appendChild(euclideanType);
+
+    sourceEditor.appendChild(distancePicker);
+    
+    var deleteSource = document.createElement('button');
+    deleteSource.innerHTML = "X";
+    sourceEditor.appendChild(deleteSource);
+    
+    sourceEditor.addEventListener('input', (event) => {
+        updateSource(source_idx);
+        updateGradient();
+    });
+    
+    deleteSource.addEventListener('click', (_) => {
+        sources.splice(source_idx, 1);
+        sources_editor.removeChild(document.getElementById(`source-editor-${source_idx}`));
+        updateGradient();
+    });
+    
+    sourceEditor.style.borderRadius = `${sourceEditor.clientHeight*0.25}px`;
+    sources_editor.appendChild(sourceEditor);
+}
 
 function getColorType(){
     return document.querySelector('input[name="color-type"]:checked').value;
