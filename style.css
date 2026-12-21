@@ -53,6 +53,7 @@ footer{
 
 .sources-editor{
     flex: 5;
+    flex-direction: column;
 }
 
 .externals{
