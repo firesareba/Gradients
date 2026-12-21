@@ -28,8 +28,7 @@ class colorSource{
         strengthPicker.value = source.strength;
         sourceEditor.appendChild(strengthPicker);
 
-        var distancePicker = document.createElement('input');
-        distancePicker.type = "select";
+        var distancePicker = document.createElement('select');
         var queenType = document.createElement('option');
         queenType.value = 'queen';
         queenType.innerHTML = 'Queen';
@@ -95,7 +94,6 @@ const hex_to_dec = {
 const surface = document.getElementById("gradient-surface");
 const ctx = surface.getContext("2d");
 const dist_method_picker = document.getElementById("distance-type");
-const color_type = document.getElementsByClassName("color-scheme")[0];
 const sources_editor = document.getElementById("sources-editor")
 const image_upload = document.getElementById("img-upload");
 
@@ -113,20 +111,23 @@ surface.addEventListener('click', async (event) => {
 }
 );
 
-image_upload.addEventListener('input', (event) => {
-    let file = image_upload.files[0];
-    let url = URL.createObjectURL(file);
-    let img = new Image();
+// image_upload.addEventListener('input', (event) => {
+//     let file = image_upload.files[0];
+//     let url = URL.createObjectURL(file);
+//     let img = new Image();
 
-    img.onload = () => {
-        ctx.drawImage(img, 0, 0, img.width, img.width, 0, 0, surface.width, surface.height);
-        updateGradient(true);
-    }
+//     img.onload = () => {
+//         ctx.drawImage(img, 0, 0, img.width, img.width, 0, 0, surface.width, surface.height);
+//         updateGradient(true);
+//     }
 
-    img.src = url;
-    console.log("drawn");
-});
+//     img.src = url;
+//     console.log("drawn");
+// });
 
+function getColorType(){
+    return document.querySelector('input[name="color-type"]:checked').value;
+}
 
 function updateSource(source_idx){
     sourceEditor = document.getElementById(`source-editor-${source_idx}`);
@@ -154,6 +155,30 @@ async function sourceFromModal(event){
     strengthPicker.max = 750;
     sourceModal.appendChild(strengthPicker);
     
+    var distancePicker = document.createElement('select');
+    var queenType = document.createElement('option');
+    queenType.value = 'queen';
+    queenType.innerHTML = 'Queen';
+    distancePicker.appendChild(queenType);
+    var rookType = document.createElement('option');
+    rookType.value = 'rook';
+    rookType.innerHTML = 'Rook';
+    distancePicker.appendChild(rookType);
+    var knightType = document.createElement('option');
+    knightType.value = 'knight';
+    knightType.innerHTML = 'Knight';
+    distancePicker.appendChild(knightType);
+    var bishopType = document.createElement('option');
+    bishopType.value = 'bishop';
+    bishopType.innerHTML = 'Bishop';
+    distancePicker.appendChild(bishopType);
+    var euclideanType = document.createElement('option');
+    euclideanType.value = 'euclidean';
+    euclideanType.innerHTML = 'Euclidean';
+    distancePicker.appendChild(euclideanType);
+
+    sourceModal.appendChild(distancePicker);
+
     var confirmationButton = document.createElement('button');
     confirmationButton.innerHTML = "Ok";
     sourceModal.appendChild(confirmationButton);
@@ -197,11 +222,11 @@ function updateGradient(with_image=false){
                 var scaled_strength = (source.strength-distance)/source.strength;
                 sum_scaled += scaled_strength;
 
-                if (color_type.value == 'rgb'){
+                if (getColorType() == 'rgb'){
                     for (let i=0; i<3; i++){
                         pixel_color[i] += scaled_strength*source.rgb[i];
                     }
-                } else if (color_type.value == 'hsl'){
+                } else if (getColorType() == 'hsl'){
                     for (let i=1; i<3; i++){
                         pixel_color[i] += scaled_strength*source.hsl[i];
                     }
@@ -218,7 +243,7 @@ function updateGradient(with_image=false){
                         pixel_color[i] /= sum_scaled;
                     }
 
-                    if (color_type.value == 'hsl'){
+                    if (getColorType() == 'hsl'){
                         pixel_color[0] = Math.atan2(pixel_color[4], pixel_color[3]);
                         if (pixel_color[0] < 0){
                             pixel_color[0] += 2*Math.PI
@@ -241,24 +266,23 @@ function updateGradient(with_image=false){
 
 function getDistance(x, y, source){
     var original_distance;
-    var distance_method = dist_method_picker.value;
     
-    if (distance_method == "euclidean"){
+    if (source.dist_method == "euclidean"){
         original_distance = Math.hypot(x-source.x, y-source.y);
-    } else if (distance_method == "bishop"){
+    } else if (source.dist_method == "bishop"){
         if ((Math.abs(x-source.x)+Math.abs(y-source.y))%2 == 0){
             original_distance = Math.max(Math.abs(x-source.x), Math.abs(y-source.y));
         } else {
             return -1;
         }
-    } else if (distance_method == "rook"){
+    } else if (source.dist_method == "rook"){
         original_distance = Math.abs(x-source.x) + Math.abs(y-source.y);
-    } else if (distance_method == "queen"){
+    } else if (source.dist_method == "queen"){
         original_distance = Math.max(Math.abs(x-source.x), Math.abs(y-source.y));
-    } else if (distance_method == "pawn"){
-        
-    } else if (distance_method == "knight"){
-        
+    } else if (source.dist_method == "pawn"){//NEEDS IMPLEMENTATION
+        //NEEDS IMPLEMENTATION
+    } else if (source.dist_method == "knight"){//NEEDS IMPLEMENTATION
+        //NEEDS IMPLEMENTATION
     }
 
     return original_distance;
@@ -324,9 +348,9 @@ function hexFromRGB(rgb){
 }
 
 function setPixel(x, y, pixel_color) {
-    if (color_type.value == 'rgb'){
+    if (getColorType() == 'rgb'){
         ctx.fillStyle = `rgb(${pixel_color[0]}, ${pixel_color[1]}, ${pixel_color[2]})`;
-    } else if (color_type.value == 'hsl'){
+    } else if (getColorType() == 'hsl'){
         ctx.fillStyle = `hsl(${pixel_color[0]}, ${pixel_color[1]}%, ${pixel_color[2]}%)`;
     }
 
