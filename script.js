@@ -190,7 +190,7 @@ async function sourceFromModal(event){
         confirmationButton.addEventListener('click', (clickEvent) => {
             document.body.removeChild(sourceModal);
             sourceModal = null;
-            sources.push(new colorSource(event.offsetX, event.offsetY, strengthPicker.value, colorPicker.value));
+            sources.push(new colorSource(event.offsetX, event.offsetY, strengthPicker.value, colorPicker.value, distancePicker.value));
             updateGradient();
             resolve(clickEvent);
         }, {once: true})
