@@ -49,6 +49,7 @@ surface.addEventListener('click', async (event) => {
 );
 
 sources_editor.addEventListener('input', (event) => {
+    console.log("HI")
     updateSources();
     updateGradient();
 });
@@ -136,10 +137,13 @@ function getColorType(){
 }
 
 function updateSources(){
+    console.log("HI Again")
     let sources_editors = document.getElementsByClassName("sources");
+    console.log(sources_editor.length);
 
     for (let i=0; i<sources_editors.length; i++){
         sources[i].rgb = getRGB(sources_editors[i].querySelector('input[type="color"]').value);
+        console.log(getRGB(sources_editors[i].querySelector('input[type="color"]').value));
         sources[i].strength = sources_editors[i].querySelector('input[type="range"]').value;
         sources[i].dist_method = sources_editors[i].querySelector('select').value;
     }
