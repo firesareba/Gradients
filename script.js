@@ -74,7 +74,7 @@ function addToEditor(source_idx){
     var source = sources[source_idx];
 
     var sourceEditor = document.createElement('li');
-    sourceEditor.id = `source-editor-${source_idx}`;
+    sourceEditor.id = `source-editor-${source_idx}`;//rn could have 2 same id elements, why does ts work
     sourceEditor.classList.add("source-editors");
     sourceEditor.style.display = "flex";
     sourceEditor.style.padding = "0.5%";
@@ -123,7 +123,6 @@ function addToEditor(source_idx){
 
     deleteSource.addEventListener('click', (_) => {
         sources.splice(source_idx, 1);
-        console.log(sources);
         sources_editor.removeChild(document.getElementById(`source-editor-${source_idx}`));
         updateGradient();
     });
@@ -137,13 +136,10 @@ function getColorType(){
 }
 
 function updateSources(){
-    console.log("HI Again")
     let source_editors = document.getElementsByClassName("source-editors");
-    console.log(sources_editor);
 
     for (let i=0; i<source_editors.length; i++){
         sources[i].rgb = getRGB(source_editors[i].querySelector('input[type="color"]').value);
-        console.log(getRGB(source_editors[i].querySelector('input[type="color"]').value));
         sources[i].strength = source_editors[i].querySelector('input[type="range"]').value;
         sources[i].dist_method = source_editors[i].querySelector('select').value;
     }
