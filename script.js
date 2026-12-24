@@ -48,6 +48,11 @@ surface.addEventListener('click', async (event) => {
 }
 );
 
+sources_editor.addEventListener('input', (event) => {
+    updateSource(source_idx);//find workdaroudn for this
+    updateGradient();
+});
+
 //Need listener on changing type of distance
 
 // image_upload.addEventListener('input', (event) => {
@@ -114,14 +119,8 @@ function addToEditor(source_idx){
     var deleteSource = document.createElement('button');
     deleteSource.innerHTML = "X";
     sourceEditor.appendChild(deleteSource);
-    
-    sourceEditor.addEventListener('input', (event) => {
-        updateSource(source_idx);
-        updateGradient();
-    });
-    
+
     deleteSource.addEventListener('click', (_) => {
-        //need to remove all other listeners, then reinstantiate them
         sources.splice(source_idx, 1);
         console.log(sources);
         sources_editor.removeChild(document.getElementById(`source-editor-${source_idx}`));
