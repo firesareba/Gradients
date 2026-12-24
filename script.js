@@ -75,7 +75,7 @@ function addToEditor(source_idx){
 
     var sourceEditor = document.createElement('li');
     sourceEditor.id = `source-editor-${source_idx}`;
-    sourceEditor.class = "source-editors";
+    sourceEditor.classList.add("source-editors");
     sourceEditor.style.display = "flex";
     sourceEditor.style.padding = "0.5%";
     
@@ -137,7 +137,7 @@ function getColorType(){
 }
 
 function updateSources(){
-    console.log("HI Again")//doesn't have a class?
+    console.log("HI Again")
     let source_editors = document.getElementsByClassName("source-editors");
     console.log(sources_editor);
 
