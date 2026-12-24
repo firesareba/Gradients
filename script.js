@@ -116,11 +116,6 @@ function addToEditor(source_idx){
         updateSource(source_idx);
         updateGradient();
     });
-
-    distancePicker.addEventListener('input', (event) => {
-        updateSource(source_idx);
-        updateGradient();
-    });
     
     deleteSource.addEventListener('click', (_) => {
         sources.splice(source_idx, 1);
