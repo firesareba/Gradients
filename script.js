@@ -121,6 +121,7 @@ function addToEditor(source_idx){
     });
     
     deleteSource.addEventListener('click', (_) => {
+        //need to remove all other listeners, then reinstantiate them
         sources.splice(source_idx, 1);
         console.log(sources);
         sources_editor.removeChild(document.getElementById(`source-editor-${source_idx}`));
