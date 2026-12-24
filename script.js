@@ -48,6 +48,8 @@ surface.addEventListener('click', async (event) => {
 }
 );
 
+//Need listener on changing type of distance
+
 // image_upload.addEventListener('input', (event) => {
 //     let file = image_upload.files[0];
 //     let url = URL.createObjectURL(file);
@@ -114,6 +116,11 @@ function addToEditor(source_idx){
         updateSource(source_idx);
         updateGradient();
     });
+
+    distancePicker.addEventListener('input', (event) => {
+        updateSource(source_idx);
+        updateGradient();
+    });
     
     deleteSource.addEventListener('click', (_) => {
         sources.splice(source_idx, 1);
@@ -131,11 +138,11 @@ function getColorType(){
 }
 
 function updateSource(source_idx){
-    console.log(getEventListeners($0));
     sourceEditor = document.getElementById(`source-editor-${source_idx}`);
     console.log(source_idx);
     sources[source_idx].rgb = getRGB(sourceEditor.querySelector('input[type="color"]').value);
     sources[source_idx].strength = sourceEditor.querySelector('input[type="range"]').value;
+    sources[source_idx].dist_method = sourceEditor.querySelector('select').value;
 }
 
 async function sourceFromModal(event){
