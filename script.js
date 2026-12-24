@@ -49,7 +49,7 @@ surface.addEventListener('click', async (event) => {
 );
 
 sources_editor.addEventListener('input', (event) => {
-    updateSource(source_idx);//find workdaroudn for this
+    updateSources();
     updateGradient();
 });
 
@@ -135,12 +135,14 @@ function getColorType(){
     return document.querySelector('input[name="color-type"]:checked').value;
 }
 
-function updateSource(source_idx){
-    sourceEditor = document.getElementById(`source-editor-${source_idx}`);
-    console.log(source_idx);
-    sources[source_idx].rgb = getRGB(sourceEditor.querySelector('input[type="color"]').value);
-    sources[source_idx].strength = sourceEditor.querySelector('input[type="range"]').value;
-    sources[source_idx].dist_method = sourceEditor.querySelector('select').value;
+function updateSources(){
+    let sources_editors = document.getElementsByClassName("sources");
+
+    for (let i=0; i<sources_editors.length; i++){
+        sources[i].rgb = getRGB(sources_editors[i].querySelector('input[type="color"]').value);
+        sources[i].strength = sources_editors[i].querySelector('input[type="range"]').value;
+        sources[i].dist_method = sources_editors[i].querySelector('select').value;
+    }
 }
 
 async function sourceFromModal(event){
