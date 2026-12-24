@@ -54,21 +54,19 @@ sources_editor.addEventListener('input', (event) => {
     updateGradient();
 });
 
-//Need listener on changing type of distance
+image_upload.addEventListener('input', (event) => {
+    let file = image_upload.files[0];
+    let url = URL.createObjectURL(file);
+    let img = new Image();
 
-// image_upload.addEventListener('input', (event) => {
-//     let file = image_upload.files[0];
-//     let url = URL.createObjectURL(file);
-//     let img = new Image();
+    img.onload = () => {
+        ctx.drawImage(img, 0, 0, img.width, img.width, 0, 0, surface.width, surface.height);
+        updateGradient(true);
+    }
 
-//     img.onload = () => {
-//         ctx.drawImage(img, 0, 0, img.width, img.width, 0, 0, surface.width, surface.height);
-//         updateGradient(true);
-//     }
-
-//     img.src = url;
-//     console.log("drawn");
-// });
+    img.src = url;
+    console.log("drawn");
+});
 
 function addToEditor(source_idx){
     var source = sources[source_idx];
