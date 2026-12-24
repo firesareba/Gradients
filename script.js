@@ -69,6 +69,7 @@ function addToEditor(source_idx){
 
     var sourceEditor = document.createElement('li');
     sourceEditor.id = `source-editor-${source_idx}`;
+    sourceEditor.class = "sources";
     sourceEditor.style.display = "flex";
     sourceEditor.style.padding = "0.5%";
     
@@ -84,6 +85,7 @@ function addToEditor(source_idx){
     strengthPicker.value = source.strength;
     sourceEditor.appendChild(strengthPicker);
 
+    //region
     var distancePicker = document.createElement('select');
     var queenType = document.createElement('option');
     queenType.value = 'queen';
@@ -107,6 +109,7 @@ function addToEditor(source_idx){
     distancePicker.appendChild(euclideanType);
 
     sourceEditor.appendChild(distancePicker);
+    //endregion
     
     var deleteSource = document.createElement('button');
     deleteSource.innerHTML = "X";
