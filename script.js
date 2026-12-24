@@ -75,7 +75,7 @@ function addToEditor(source_idx){
 
     var sourceEditor = document.createElement('li');
     sourceEditor.id = `source-editor-${source_idx}`;
-    sourceEditor.class = "sources";
+    sourceEditor.class = "source-editors";
     sourceEditor.style.display = "flex";
     sourceEditor.style.padding = "0.5%";
     
@@ -137,15 +137,15 @@ function getColorType(){
 }
 
 function updateSources(){
-    console.log("HI Again")
-    let sources_editors = document.getElementsByClassName("sources");
-    console.log(sources_editor.length);
+    console.log("HI Again")//doesn't have a class?
+    let source_editors = document.getElementsByClassName("source-editors");
+    console.log(sources_editor);
 
-    for (let i=0; i<sources_editors.length; i++){
-        sources[i].rgb = getRGB(sources_editors[i].querySelector('input[type="color"]').value);
-        console.log(getRGB(sources_editors[i].querySelector('input[type="color"]').value));
-        sources[i].strength = sources_editors[i].querySelector('input[type="range"]').value;
-        sources[i].dist_method = sources_editors[i].querySelector('select').value;
+    for (let i=0; i<source_editors.length; i++){
+        sources[i].rgb = getRGB(source_editors[i].querySelector('input[type="color"]').value);
+        console.log(getRGB(source_editors[i].querySelector('input[type="color"]').value));
+        sources[i].strength = source_editors[i].querySelector('input[type="range"]').value;
+        sources[i].dist_method = source_editors[i].querySelector('select').value;
     }
 }
 
